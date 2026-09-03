@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Python พื้นฐาน</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Prism CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="stylesheet" href="css/prism-theme.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menuBtn">☰</button>
+    <h1>🐍 Python พื้นฐาน</h1>
+    <div class="topbar-right">
+      <span id="progressLabel">0 / 24</span>
+      <button id="themeBtn">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar"><input id="search" placeholder="ค้นหา..."><nav id="toc"></nav></aside>
+    <main id="content"></main>
+  </div>
+
+  <!-- Prism JS -->
+  <script>window.Prism = { manual: true };</script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

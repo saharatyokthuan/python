@@ -1,0 +1,117 @@
+/* =========================================================
+   Prism override — ผูกสีเข้ากับ CSS variables ของเรา
+   ========================================================= */
+
+/* ---------- ชุดสี token ---------- */
+:root{
+  --tk-comment:#6a7280;
+  --tk-keyword:#c026d3;   /* def, if, for, import */
+  --tk-string:#15803d;    /* "ข้อความ" */
+  --tk-number:#c2410c;    /* 123, 45.6 */
+  --tk-func:#2563eb;      /* print(), input() */
+  --tk-builtin:#0891b2;   /* int, float, len */
+  --tk-op:#475569;        /* + - * = */
+  --tk-punct:#64748b;     /* ( ) [ ] : , */
+  --tk-decorator:#b45309; /* @property */
+  --tk-line-no:#94a3b8;
+}
+[data-theme="dark"]{
+  --tk-comment:#6b7688;
+  --tk-keyword:#ff7edb;
+  --tk-string:#a5e075;
+  --tk-number:#ffb86c;
+  --tk-func:#79b8ff;
+  --tk-builtin:#5fd7e6;
+  --tk-op:#c3cad6;
+  --tk-punct:#8b95a5;
+  --tk-decorator:#ffca7a;
+  --tk-line-no:#4b5563;
+}
+
+/* ---------- พื้นหลัง / ตัวอักษรพื้นฐาน ---------- */
+.code pre[class*="language-"],
+.code code[class*="language-"]{
+  background:var(--code-bg);
+  color:var(--code-text);
+  font-family:'Fira Code',ui-monospace,monospace;
+  font-size:.84rem;
+  line-height:1.7;
+  text-shadow:none;
+  tab-size:4;
+}
+.code pre[class*="language-"]{
+  margin:0; padding:16px 18px;
+  border-radius:10px; overflow-x:auto;
+  border:1px solid var(--border);
+}
+/* กันเบราว์เซอร์ลากเลือกแล้วสีเพี้ยน */
+.code pre[class*="language-"] ::selection,
+.code code[class*="language-"] ::selection{
+  background:rgba(110,160,255,.32); text-shadow:none;
+}
+
+/* ---------- สี token ---------- */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata            {color:var(--tk-comment); font-style:italic}
+.token.punctuation      {color:var(--tk-punct)}
+.token.keyword,
+.token.control-flow     {color:var(--tk-keyword); font-weight:600}
+.token.boolean,
+.token.number           {color:var(--tk-number)}
+.token.string,
+.token.triple-quoted-string,
+.token.char             {color:var(--tk-string)}
+.token.function         {color:var(--tk-func); font-weight:500}
+.token.builtin,
+.token.class-name       {color:var(--tk-builtin)}
+.token.operator         {color:var(--tk-op); background:transparent}
+.token.decorator,
+.token.annotation       {color:var(--tk-decorator); font-weight:600}
+.token.interpolation    {color:var(--tk-func)}
+.token.important,
+.token.bold             {font-weight:700}
+.token.italic           {font-style:italic}
+
+/* ---------- เลขบรรทัด ---------- */
+pre[class*="language-"].line-numbers{
+  padding-left:3.5em; position:relative; counter-reset:linenumber;
+}
+.line-numbers .line-numbers-rows{
+  border-right:1px solid var(--border);
+  left:-3.5em; width:3em; padding-right:.6em;
+}
+.line-numbers-rows > span::before{
+  color:var(--tk-line-no); font-size:.78rem;
+}
+
+/* ---------- ปุ่มคัดลอก (เลื่อนไม่ให้ทับโค้ด) ---------- */
+.code .copy{z-index:3}
+.code .lang-tag{
+  position:absolute; top:8px; right:74px; z-index:3;
+  font-size:.66rem; letter-spacing:.06em; text-transform:uppercase;
+  color:#94a3b8; background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  padding:3px 8px; border-radius:6px; pointer-events:none;
+}
+
+/* ---------- บล็อกผลลัพธ์: ไม่ต้องไฮไลต์ ---------- */
+.code.is-output pre{
+  background:var(--surface-2); color:var(--text);
+  border-left:3px solid var(--ok);
+}
+.code.is-output .lang-tag{
+  color:var(--muted); background:transparent; border-color:var(--border);
+}
+
+/* ---------- พิมพ์เอกสาร: บังคับสีเข้ม ---------- */
+@media print{
+  .code pre[class*="language-"]{
+    background:#fff !important; color:#111 !important;
+    border:1px solid #ccc; white-space:pre-wrap;
+  }
+  .token.comment{color:#666 !important}
+  .token.keyword{color:#000 !important; font-weight:700}
+  .token.string {color:#333 !important}
+}
