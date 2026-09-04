@@ -18,7 +18,8 @@ const COURSE = {
               id: "1.1",
               title: "ตัวแปรและชนิดข้อมูล",
               goal: "รู้จักชนิดข้อมูลพื้นฐาน int, float, str, bool และการตรวจสอบชนิด",
-              problem: `# ประกาศตัวแปรชนิดต่างๆ
+              problem: 
+`# ประกาศตัวแปรชนิดต่างๆ
 name = "สมชาย"      # str  ข้อความ
 age = 25            # int  จำนวนเต็ม
 gpa = 3.75          # float ทศนิยม
@@ -29,11 +30,13 @@ print(type(name))
 print(type(age))
 print(type(gpa))
 print(type(is_student))`,
-              output: `<class 'str'>
+              output: 
+`<class 'str'>
 <class 'int'>
 <class 'float'>
 <class 'bool'>`,
-              solution: `name = "สมชาย"
+              solution: 
+`name = "สมชาย"
 age = 25
 gpa = 3.75
 is_student = True

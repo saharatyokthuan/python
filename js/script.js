@@ -38,7 +38,7 @@
     <div class="code ${isOut ? "is-output" : ""}">
       ${label ? `<span class="code-label">${label}</span>` : ""}
       <span class="lang-tag">${isOut ? "output" : lang}</span>
-      <button class="copy" title="คัดลอกโค้ด">📋</button>
+      <button class="copy" title="คัดลอกโค้ด">คัดลอก</button>
       <pre class="${isOut ? "" : "line-numbers"} language-${lang}"><code class="language-${lang}">${esc(code)}</code></pre>
     </div>`;
   };
@@ -68,11 +68,11 @@
                   ${lesson.title}
                 </h3>
               </div>
-              <div class="card-goal">🎯 ${lesson.goal}</div>
+              <div class="card-goal">◇ ${lesson.goal}</div>
               
               <div class="tabs">
-                <button class="tab active" data-panel="prob">💻 โจทย์</button>
-                <button class="tab" data-panel="sol">✅ เฉลย</button>
+                <button class="tab active" data-panel="prob">โจทย์</button>
+                <button class="tab" data-panel="sol">เฉลย</button>
               </div>
               
               <div class="panel active" data-panel="prob">
@@ -180,8 +180,8 @@
       clone.querySelector(".line-numbers-rows")?.remove();
       
       navigator.clipboard.writeText(clone.textContent.trim()).then(() => {
-        e.target.textContent = "✅";
-        setTimeout(() => { e.target.textContent = "📋"; }, 1500);
+        e.target.textContent = "คัดลอกอล้ว";
+        setTimeout(() => { e.target.textContent = "คัดลอก"; }, 1500);
       }).catch(() => {
         // Fallback
         const range = document.createRange();
@@ -189,8 +189,8 @@
         window.getSelection().removeAllRanges();
         window.getSelection().addRange(range);
         document.execCommand("copy");
-        e.target.textContent = "✅";
-        setTimeout(() => { e.target.textContent = "📋"; }, 1500);
+        e.target.textContent = "คัดลอกแล้ว";
+        setTimeout(() => { e.target.textContent = "คัดลอก"; }, 1500);
       });
     }
   });
@@ -231,7 +231,7 @@
   // ============================================================
   
   $("#resetBtn").addEventListener("click", () => {
-    if (confirm("⚠️ รีเซ็ตความคืบหน้าทั้งหมดใช่หรือไม่?")) {
+    if (confirm("⚠รีเซ็ตความคืบหน้าทั้งหมดใช่หรือไม่?")) {
       done.clear();
       localStorage.setItem("py-course-progress", JSON.stringify([]));
       $$(".card").forEach((card) => {
